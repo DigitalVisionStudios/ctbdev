@@ -1,0 +1,530 @@
+{% stylesheet %}
+  .ctb-contact {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+    background: {{ section.settings.background_color }};
+  }
+
+  .contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: {{ section.settings.heading_color }};
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-info {
+    color: {{ section.settings.text_color }};
+  }
+
+  .contact-info h3 {
+    color: {{ section.settings.heading_color }};
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: {{ section.settings.icon_bg }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon i {
+    color: {{ section.settings.icon_color }};
+    font-size: 1.25rem;
+  }
+
+  .contact-details h4 {
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+  }
+
+  .contact-details p {
+    margin: 0;
+    color: {{ section.settings.text_color }};
+    line-height: 1.6;
+  }
+
+  .contact-details a {
+    color: {{ section.settings.link_color }};
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .contact-details a:hover {
+    text-decoration: underline;
+  }
+
+  .contact-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: {{ section.settings.button_color }};
+    color: {{ section.settings.button_text_color }};
+    border-color: {{ section.settings.button_color }};
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: {{ section.settings.button_color }};
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: {{ section.settings.button_color }};
+    border-color: {{ section.settings.button_color }};
+  }
+
+  .btn-secondary:hover {
+    background: {{ section.settings.button_color }};
+    color: {{ section.settings.button_text_color }};
+  }
+
+  .contact-form-wrapper {
+    background: {{ section.settings.form_background }};
+    padding: 2rem;
+    border-radius: 8px;
+    border: {{ section.settings.form_border }};
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: {{ section.settings.text_color }};
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: {{ section.settings.text_color }};
+    background: white;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: {{ section.settings.icon_color }};
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 14px 28px;
+    background: {{ section.settings.button_color }};
+    color: {{ section.settings.button_text_color }};
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .form-submit:hover {
+    background: {{ section.settings.icon_color }};
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ctb-contact {
+      padding: calc({{ section.settings.padding_top }}px * 0.75) 0 calc({{ section.settings.padding_bottom }}px * 0.75) 0;
+    }
+
+    .section-title {
+      margin-bottom: 2rem;
+    }
+
+    .contact-grid {
+      gap: 1.5rem;
+    }
+
+    .contact-form-wrapper {
+      padding: 1.5rem;
+    }
+
+    .contact-buttons {
+      flex-direction: column;
+    }
+
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+{% endstylesheet %}
+
+<section class="ctb-contact" id="contact">
+  <div class="contact-container">
+    <h2 class="section-title">{{ section.settings.heading }}</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        {% if section.settings.intro_text != blank %}
+          <p>{{ section.settings.intro_text }}</p>
+        {% endif %}
+
+        {% for block in section.blocks %}
+          {% if block.type == 'info' %}
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="{{ block.settings.icon }}"></i>
+              </div>
+              <div class="contact-details">
+                <h4>{{ block.settings.title }}</h4>
+                {% if block.settings.is_link %}
+                  <a href="{{ block.settings.link_url }}" {% if block.settings.open_in_new_tab %}target="_blank"{% endif %}>
+                    {{ block.settings.content }}
+                  </a>
+                {% else %}
+                  <p>{{ block.settings.content }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        {% if section.settings.button_text_1 != blank %}
+          <div class="contact-buttons">
+            {% if section.settings.button_text_1 != blank %}
+              <a href="{{ section.settings.button_link_1 }}" class="btn btn-primary">
+                {% if section.settings.button_icon_1 != blank %}
+                  <i class="{{ section.settings.button_icon_1 }}"></i>
+                {% endif %}
+                {{ section.settings.button_text_1 }}
+              </a>
+            {% endif %}
+            {% if section.settings.button_text_2 != blank %}
+              <a href="{{ section.settings.button_link_2 }}" class="btn btn-secondary">
+                {% if section.settings.button_icon_2 != blank %}
+                  <i class="{{ section.settings.button_icon_2 }}"></i>
+                {% endif %}
+                {{ section.settings.button_text_2 }}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      {% if section.settings.enable_contact_form %}
+        <div class="contact-form-wrapper">
+          <form method="POST" action="/contact" accept-charset="UTF-8">
+            <input type="hidden" name="form_type" value="contact">
+            <input type="hidden" name="utf8" value="✓">
+
+            <div class="form-group">
+              <label for="ContactFormName">Name</label>
+              <input type="text" id="ContactFormName" name="contact[name]" required>
+            </div>
+
+            <div class="form-group">
+              <label for="ContactFormEmail">Email</label>
+              <input type="email" id="ContactFormEmail" name="contact[email]" required>
+            </div>
+
+            <div class="form-group">
+              <label for="ContactFormPhone">Phone (optional)</label>
+              <input type="tel" id="ContactFormPhone" name="contact[phone]">
+            </div>
+
+            <div class="form-group">
+              <label for="ContactFormMessage">Message</label>
+              <textarea id="ContactFormMessage" name="contact[body]" required></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Send Message</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTB Contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get in Touch"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_text",
+      "label": "Intro Text",
+      "default": "Have questions about our services? Get in touch with us today!"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_contact_form",
+      "label": "Enable Contact Form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text_1",
+      "label": "Button 1 Text",
+      "default": "Call Us"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "Button 1 Link",
+      "default": "tel:+1234567890"
+    },
+    {
+      "type": "text",
+      "id": "button_icon_1",
+      "label": "Button 1 Icon",
+      "default": "fas fa-phone"
+    },
+    {
+      "type": "text",
+      "id": "button_text_2",
+      "label": "Button 2 Text",
+      "default": "Map & Directions"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Button 2 Link",
+      "default": "https://maps.google.com/?q=4201+W+Kinzie+Street,+Chicago,+IL"
+    },
+    {
+      "type": "text",
+      "id": "button_icon_2",
+      "label": "Button 2 Icon",
+      "default": "fas fa-map-marker-alt"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg",
+      "label": "Icon Background Color",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "color",
+      "id": "form_background",
+      "label": "Form Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "form_border",
+      "label": "Form Border Style",
+      "default": "1px solid #e0e0e0"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info",
+      "name": "Contact Info",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (Font Awesome class)",
+          "default": "fas fa-map-marker-alt"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Address"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Content",
+          "default": "4201 W Kinzie Street, Chicago, IL"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_link",
+          "label": "Make this a clickable link",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_in_new_tab",
+          "label": "Open link in new tab",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTB Contact",
+      "blocks": [
+        {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-map-marker-alt",
+            "title": "Address",
+            "content": "4201 W Kinzie Street, Chicago, IL",
+            "is_link": true,
+            "link_url": "https://maps.google.com/?q=4201+W+Kinzie+Street,+Chicago,+IL"
+          }
+        },
+        {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-phone",
+            "title": "Phone",
+            "content": "(555) 123-4567",
+            "is_link": true,
+            "link_url": "tel:+15551234567"
+          }
+        },
+        {
+          "type": "info",
+          "settings": {
+            "icon": "fas fa-envelope",
+            "title": "Email",
+            "content": "info@ctbgarage.com",
+            "is_link": true,
+            "link_url": "mailto:info@ctbgarage.com"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

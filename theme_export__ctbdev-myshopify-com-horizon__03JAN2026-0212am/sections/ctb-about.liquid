@@ -1,0 +1,391 @@
+{% stylesheet %}
+  .ctb-about {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+    background: {{ section.settings.background_color }};
+  }
+
+  .about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: {{ section.settings.heading_color }};
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about-text {
+    color: {{ section.settings.text_color }};
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+  }
+
+  .feature-list li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .feature-list i {
+    color: {{ section.settings.icon_color }};
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .feature-list strong {
+    color: {{ section.settings.heading_color }};
+  }
+
+  .social-handles {
+    margin: 1.5rem 0;
+    font-size: 1rem;
+  }
+
+  .social-handles a {
+    color: {{ section.settings.link_color }};
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .social-handles a:hover {
+    text-decoration: underline;
+  }
+
+  .about-cta {
+    margin-top: 2rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: {{ section.settings.button_color }};
+    color: {{ section.settings.button_text_color }};
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid {{ section.settings.button_color }};
+  }
+
+  .btn:hover {
+    background: transparent;
+    color: {{ section.settings.button_color }};
+  }
+
+  .about-image-slider {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .about-image-slider img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .splide__track {
+    border-radius: 8px;
+  }
+
+  @media (max-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .section-title {
+      margin-bottom: 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ctb-about {
+      padding: calc({{ section.settings.padding_top }}px * 0.75) 0 calc({{ section.settings.padding_bottom }}px * 0.75) 0;
+    }
+
+    .about-grid {
+      gap: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('DOMContentLoaded', function() {
+    const sliders = document.querySelectorAll('.about-image-slider');
+    
+    sliders.forEach((slider) => {
+      const splide = new Splide(slider, {
+        type: 'fade',
+        rewind: true,
+        pagination: true,
+        arrows: true,
+        autoplay: true,
+        interval: 4000,
+        speed: 800,
+        pauseOnHover: true,
+      });
+      
+      splide.mount();
+    });
+  });
+{% endjavascript %}
+
+<section class="ctb-about">
+  <div class="about-container">
+    <h2 class="section-title">{{ section.settings.heading }}</h2>
+    
+    <div class="about-grid">
+      <div class="about-text">
+        <p>{{ section.settings.description }}</p>
+        
+        {% if section.blocks.size > 0 %}
+          <ul class="feature-list">
+            {% for block in section.blocks %}
+              <li>
+                <i class="{{ block.settings.icon_class }}"></i>
+                <span>
+                  <strong>{{ block.settings.title }}:</strong> {{ block.settings.description }}
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if section.settings.social_text != blank or section.settings.instagram_handle != blank %}
+          <p class="social-handles">
+            {% if section.settings.social_text != blank %}
+              {{ section.settings.social_text }}
+            {% endif %}
+            {% if section.settings.instagram_handle != blank %}
+              <a href="https://www.instagram.com/{{ section.settings.instagram_handle | replace: '@', '' }}/" target="_blank">
+                @{{ section.settings.instagram_handle | replace: '@', '' }}
+              </a>
+            {% endif %}
+          </p>
+        {% endif %}
+
+        {% if section.settings.button_text != blank %}
+          <div class="about-cta">
+            <a href="{{ section.settings.button_link }}" class="btn">
+              {{ section.settings.button_text }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="about-image">
+        {% if section.settings.single_image != blank %}
+          <img 
+            src="{{ section.settings.single_image | image_url: width: 600 }}" 
+            alt="{{ section.settings.single_image.alt }}"
+          >
+        {% elsif section.blocks.size > 0 %}
+          <div class="about-image-slider splide" aria-label="CTB Garage Highlights">
+            <div class="splide__track">
+              <ul class="splide__list">
+                {% for block in section.blocks %}
+                  {% if block.type == 'image' and block.settings.image != blank %}
+                    <li class="splide__slide">
+                      <img 
+                        src="{{ block.settings.image | image_url: width: 600 }}" 
+                        alt="{{ block.settings.image.alt }}"
+                      >
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTB About",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "About CTB Garage"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Welcome to CTB Garage - your premier destination for professional auto body repair in Chicago. This is our personal blog where we showcase our craftsmanship, share our automotive passion, and connect with car enthusiasts."
+    },
+    {
+      "type": "image_picker",
+      "id": "single_image",
+      "label": "Single Image (leave empty to use image slider from blocks)"
+    },
+    {
+      "type": "text",
+      "id": "social_text",
+      "label": "Social Media Text",
+      "default": "Follow us:"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "Instagram Handle",
+      "default": "@ctbgarage"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Contact Us for a Build"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "default": "#contact"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon_class",
+          "label": "Icon Class (Font Awesome)",
+          "default": "fas fa-check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Feature Description",
+          "default": "Feature description here"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Slider Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTB About"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero & Navbar Component - CTB Garage</title>
+    <meta name="description" content="Standalone hero section and navbar component">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Splide CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+
+    <!-- Header Wrapper (Sticky Container) -->
+    <div class="header-wrapper">
+        <!-- Info Bar -->
+        <div class="info-bar">
+            <div class="container">
+                <div class="info-bar-splide splide" aria-label="Contact Information">
+                    <div class="splide__track">
+                        <ul class="splide__list">
+                            <li class="splide__slide">
+                                <div class="info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <a href="https://maps.google.com/?q=4201+W+Kinzie+Street,+Chicago,+IL"
+                                        target="_blank">4201 W Kinzie Street, Chicago, IL</a>
+                                </div>
+                            </li>
+                            <li class="splide__slide">
+                                <div class="info-item">
+                                    <i class="fas fa-car"></i>
+                                    <span>Professional Auto Body Repair</span>
+                                </div>
+                            </li>
+                            <li class="splide__slide">
+                                <div class="info-item">
+                                    <i class="fab fa-instagram"></i>
+                                    <a href="https://www.instagram.com/ctbgarage/" target="_blank">@ctbgarage</a>
+                                </div>
+                            </li>
+                            <li class="splide__slide">
+                                <div class="info-item">
+                                    <i class="fas fa-tag"></i>
+                                    <span>Shop Our Automotive Apparel & Car Event Tickets</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <img src="../assets/icons/logo.png" alt="CTB Garage" class="logo-img">
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#apparel">Event Tickets</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact" class="btn-nav">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Video Background Slider -->
+        <div class="hero-video-slider splide" aria-label="Hero Video Slider">
+            <div class="splide__track">
+                <ul class="splide__list">
+                    <li class="splide__slide">
+                        <div class="video-wrapper">
+                            <img src="../assets/images/video_placeholders/hero_3_poster.jpg" alt="Hero video placeholder" class="video-poster" data-video="3">
+                            <video muted loop playsinline preload="auto" poster="../assets/images/video_placeholders/hero_3_poster.jpg">
+                                <source src="../assets/videos/optimized/hero_3.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </li>
+                    <li class="splide__slide">
+                        <div class="video-wrapper">
+                            <img src="../assets/images/video_placeholders/hero_2_poster.jpg" alt="Hero video placeholder" class="video-poster" data-video="2">
+                            <video muted loop playsinline preload="auto" poster="../assets/images/video_placeholders/hero_2_poster.jpg">
+                                <source src="../assets/videos/optimized/hero_2.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </li>
+                    <li class="splide__slide">
+                        <div class="video-wrapper">
+                            <img src="../assets/images/video_placeholders/hero_1_poster.jpg" alt="Hero video placeholder" class="video-poster" data-video="1">
+                            <video muted loop playsinline preload="auto" poster="../assets/images/video_placeholders/hero_1_poster.jpg">
+                                <source src="../assets/videos/optimized/hero_1.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <h1 class="hero-main-title tricks">CTB GARAGE</h1>
+            <p class="hero-tagline animdiv">Precision. Protection. Perfection—Your Ride, Our Pride.</p>
+            <div class="hero-btns">
+                <a href="#about" class="btn btn-outline-white hero-button"><i class="fas fa-plus"></i> About Us</a>
+                <a href="#contact" class="btn btn-primary hero-button"><i class="fas fa-calendar-check"></i> Book
+                    Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Splide JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

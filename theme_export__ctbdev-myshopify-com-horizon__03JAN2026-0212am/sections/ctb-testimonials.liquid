@@ -1,0 +1,345 @@
+{% stylesheet %}
+  .ctb-testimonials {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+    background: {{ section.settings.background_color }};
+  }
+
+  .testimonials-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: {{ section.settings.heading_color }};
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .testimonials-carousel {
+    margin: 0 -20px;
+  }
+
+  .testimonial-card {
+    background: {{ section.settings.card_background }};
+    border: {{ section.settings.card_border }};
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .testimonial-card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+  }
+
+  .stars {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .stars i {
+    color: {{ section.settings.star_color }};
+  }
+
+  .testimonial-card p {
+    margin: 0 0 1rem 0;
+    color: {{ section.settings.text_color }};
+    line-height: 1.6;
+  }
+
+  .testimonial-card p:first-of-type {
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .testimonial-detail {
+    font-size: 0.95rem;
+    font-weight: 400 !important;
+    margin: 1rem 0 !important;
+  }
+
+  .testimonial-card h4 {
+    color: {{ section.settings.heading_color }};
+    margin: 1rem 0 0 0;
+    font-weight: 600;
+  }
+
+  .splide__pagination {
+    bottom: -50px;
+  }
+
+  .splide__pagination__page.is-active {
+    background: {{ section.settings.heading_color }};
+  }
+
+  .splide__arrow {
+    background: {{ section.settings.heading_color }};
+  }
+
+  .splide__arrow:hover {
+    background: {{ section.settings.icon_color }};
+  }
+
+  @media (max-width: 768px) {
+    .ctb-testimonials {
+      padding: calc({{ section.settings.padding_top }}px * 0.75) 0 calc({{ section.settings.padding_bottom }}px * 0.75) 0;
+    }
+
+    .section-title {
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-card {
+      padding: 1.5rem;
+    }
+
+    .testimonial-card p {
+      font-size: 0.95rem;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('DOMContentLoaded', function() {
+    const carousel = document.querySelector('.testimonials-carousel');
+    if (!carousel) return;
+
+    const splide = new Splide(carousel, {
+      type: 'carousel',
+      perPage: {{ section.settings.items_per_page }},
+      rewind: true,
+      pagination: true,
+      arrows: true,
+      autoplay: true,
+      interval: {{ section.settings.autoplay_speed }},
+      speed: 600,
+      pauseOnHover: true,
+      breakpoints: {
+        768: {
+          perPage: 1,
+        },
+        1024: {
+          perPage: {{ section.settings.items_per_page | minus: 1 | at_least: 1 }},
+        },
+      }
+    });
+
+    splide.mount();
+  });
+{% endjavascript %}
+
+<section class="ctb-testimonials">
+  <div class="testimonials-container">
+    <h2 class="section-title">{{ section.settings.heading }}</h2>
+
+    <div class="testimonials-carousel splide" aria-label="Customer Testimonials">
+      <div class="splide__track">
+        <ul class="splide__list">
+          {% for block in section.blocks %}
+            <li class="splide__slide">
+              <div class="testimonial-card">
+                {% if block.settings.rating > 0 %}
+                  <div class="stars">
+                    {% for i in (1..5) %}
+                      {% if i <= block.settings.rating %}
+                        <i class="fas fa-star"></i>
+                      {% else %}
+                        <i class="far fa-star"></i>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                
+                {% if block.settings.title != blank %}
+                  <p>{{ block.settings.title }}</p>
+                {% endif %}
+                
+                {% if block.settings.testimonial != blank %}
+                  <p class="testimonial-detail">"{{ block.settings.testimonial }}"</p>
+                {% endif %}
+                
+                {% if block.settings.customer_name != blank %}
+                  <h4>– {{ block.settings.customer_name }}</h4>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTB Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Customers Are Saying"
+    },
+    {
+      "type": "range",
+      "id": "items_per_page",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Items Per Page",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 2000,
+      "max": 10000,
+      "step": 500,
+      "unit": "ms",
+      "label": "Autoplay Speed",
+      "default": 5000
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "card_border",
+      "label": "Card Border",
+      "default": "1px solid #e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#ffc107"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Accent Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title/Headline",
+          "default": "Excellent service!"
+        },
+        {
+          "type": "textarea",
+          "id": "testimonial",
+          "label": "Testimonial Text",
+          "default": "Share the customer's experience and feedback about your service."
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer Name",
+          "default": "John Doe"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTB Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "title": "Excellent auto body work!",
+            "testimonial": "CTB Garage did an amazing job on my car's body repair. The paint match was perfect and they finished ahead of schedule. Highly recommend!",
+            "customer_name": "Mike T., Chicago"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "title": "Professional service!",
+            "testimonial": "Great experience at CTB Garage. They know their stuff and take pride in their work. My car looks brand new after the collision repair.",
+            "customer_name": "Sarah L., Illinois"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "title": "Love the apparel!",
+            "testimonial": "Not only do they do great auto body work, but their apparel line is fire! Wearing my CTB Garage hoodie to every car meet now.",
+            "customer_name": "Carlos R., Car Enthusiast"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
